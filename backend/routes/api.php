@@ -10,7 +10,13 @@ use App\Http\Controllers\BookingController;
 
 // Auth routes
 Route::post('/register', [AuthController::class, 'register']);
-Route::post('/login',    [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login']);
+
+// Public read‑only endpoints
+Route::get('hotels', [HotelController::class, 'index']);
+Route::get('hotels/{hotel}', [HotelController::class, 'show']);
+Route::get('rooms', [RoomController::class, 'index']);
+Route::get('rooms/{room}', [RoomController::class, 'show']);
 
 // Protected routes – Sanctum auth
 Route::middleware('auth:sanctum')->group(function () {
@@ -22,16 +28,11 @@ Route::middleware('auth:sanctum')->group(function () {
         return $request->user();
     });
 
-    // Public read‑only endpoints
-    Route::get('hotels',         [HotelController::class, 'index']);
-    Route::get('hotels/{hotel}', [HotelController::class, 'show']);
-    Route::get('rooms/{room}',   [RoomController::class,   'show']);
-
     // Admin‑only write endpoints
     Route::middleware('admin')->group(function () {
         Route::apiResource('hotels', HotelController::class)
             ->except(['index', 'show']);
-        Route::apiResource('rooms',   RoomController::class)
+        Route::apiResource('rooms', RoomController::class)
             ->except(['index', 'show']);
     });
 
@@ -39,4 +40,3 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('bookings', BookingController::class)
         ->only(['index', 'store', 'show', 'destroy']);
 });
-?>
