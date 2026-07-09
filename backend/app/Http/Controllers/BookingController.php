@@ -72,6 +72,15 @@ class BookingController extends Controller
         if ($user->role !== 'admin' && $booking->user_id !== $user->id) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
+
+        // Check cancellation restriction (e.g., cannot cancel within 24 hours of check-in)
+        if ($booking->start_date) {
+            $checkIn = \Carbon\Carbon::parse($booking->start_date)->startOfDay();
+            $now = \Carbon\Carbon::now()->startOfDay();
+            if ($now->greaterThanOrEqualTo($checkIn)) {
+                return response()->json(['message' => 'Bookings cannot be cancelled on the same day or past the check-in date.'], 400);
+            }
+        }
         
         // Mark room as available again
         if ($booking->room) {
