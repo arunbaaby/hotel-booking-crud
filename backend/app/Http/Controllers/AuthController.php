@@ -12,13 +12,16 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $validated = $request->validate([
-            'name'     => 'required|string|max:255',
+            'name'     => 'nullable|string|max:255',
             'email'    => 'required|email|unique:users,email',
             'password' => 'required|string|min:8',
         ]);
 
+        // If no name provided, derive one from the email prefix
+        $name = $validated['name'] ?? ucfirst(explode('@', $validated['email'])[0]);
+
         $user = User::create([
-            'name'     => $validated['name'],
+            'name'     => $name,
             'email'    => $validated['email'],
             // Password is automatically hashed because of the model cast
             'password' => $validated['password'],

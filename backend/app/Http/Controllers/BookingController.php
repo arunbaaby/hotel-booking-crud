@@ -12,10 +12,11 @@ class BookingController extends Controller
         // Admins can see all bookings, normal users see only their own
         $user = $request->user();
         if ($user->role === 'admin') {
-            return Booking::with(['user', 'room.hotel'])->get();
+            return Booking::with(['user', 'room.hotel'])->orderBy('created_at', 'desc')->get();
         }
         return Booking::with(['room.hotel'])
             ->where('user_id', $user->id)
+            ->orderBy('created_at', 'desc')
             ->get();
     }
 
