@@ -9,7 +9,7 @@ class RoomController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Room::query();
+        $query = Room::with('hotel');
         if ($request->has('hotel_id')) {
             $query->where('hotel_id', $request->hotel_id);
         }
