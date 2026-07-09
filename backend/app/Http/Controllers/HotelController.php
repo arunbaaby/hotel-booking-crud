@@ -34,7 +34,7 @@ class HotelController extends Controller
 
     public function show(Hotel $hotel)
     {
-        return $hotel;
+        return $hotel->load('rooms');
     }
 
     public function update(Request $request, Hotel $hotel)

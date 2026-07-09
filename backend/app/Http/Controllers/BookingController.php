@@ -39,6 +39,10 @@ class BookingController extends Controller
         $days = $days > 0 ? $days : 1;
         
         $validated['total_price'] = $room->price * $days;
+        $validated['start_date'] = $validated['check_in_date'];
+        $validated['end_date'] = $validated['check_out_date'];
+        unset($validated['check_in_date']);
+        unset($validated['check_out_date']);
         
         $booking = Booking::create($validated);
         

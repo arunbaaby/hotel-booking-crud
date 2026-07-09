@@ -22,5 +22,17 @@ class Hotel extends Model
     {
         return $this->hasMany(Room::class);
     }
+
+    // Polymorphic ratings relationship
+    public function ratings()
+    {
+        return $this->morphMany(Rating::class, 'ratingable');
+    }
+
+    // Accessor for average rating
+    public function getAverageRatingAttribute()
+    {
+        return $this->ratings()->avg('rating');
+    }
 }
 ?>

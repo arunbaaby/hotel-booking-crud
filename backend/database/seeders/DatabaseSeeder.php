@@ -24,5 +24,6 @@ class DatabaseSeeder extends Seeder
 
         // Seed the default admin account
         $this->call(AdminUserSeeder::class);
+        $this->call(DummyDataSeeder::class);
     }
 }
