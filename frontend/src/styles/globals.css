@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global custom styles */
+/* You can add custom global CSS here */
+html,
+body {
+  min-height: 100%;
+}
